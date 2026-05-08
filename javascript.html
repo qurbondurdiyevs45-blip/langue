@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mening JS Loyiham</title>
+    <style>
+        body { font-family: sans-serif; background: #222; color: white; display: flex; justify-content: center; padding-top: 50px; }
+        .container { background: #333; padding: 20px; border-radius: 10px; width: 350px; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+        h2 { text-align: center; color: #00ff88; }
+        input { width: 70%; padding: 10px; border: none; border-radius: 5px; outline: none; }
+        button { width: 25%; padding: 10px; background: #00ff88; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        ul { list-style: none; padding: 0; margin-top: 20px; }
+        li { background: #444; margin-bottom: 5px; padding: 10px; border-radius: 5px; display: flex; justify-content: space-between; }
+        .delete { color: #ff4444; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Vazifalar Manageri</h2>
+    <input type="text" id="taskInput" placeholder="Nima qilamiz?">
+    <button onclick="addTask()">+</button>
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+    function addTask() {
+        let input = document.getElementById("taskInput");
+        let ul = document.getElementById("taskList");
+
+        if (input.value.trim() === "") {
+            alert("Vazifa yozing!");
+            return;
+        }
+
+        // Yangi element yaratish
+        let li = document.createElement("li");
+        li.innerHTML = `
+            <span>${input.value}</span>
+            <span class="delete" onclick="this.parentElement.remove()">X</span>
+        `;
+
+        ul.appendChild(li);
+        input.value = ""; // Inputni tozalash
+    }
+</script>
+
+</body>
+</html>
